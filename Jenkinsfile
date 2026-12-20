@@ -1,15 +1,7 @@
-```groovy
 pipeline {
     agent any
 
     stages {
-        stage('Checkout Source Code') {
-            steps {
-                echo 'Pulling code from Git repository...'
-                checkout scm
-            }
-        }
-
         stage('Build Java Program') {
             steps {
                 echo 'Compiling First.java...'
@@ -41,4 +33,3 @@ pipeline {
         }
     }
 }
-```
