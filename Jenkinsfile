@@ -2,24 +2,24 @@ pipeline {
     agent any
 
     stages {
-        stage('Build Java Program') {
+        stage('Checkout Source Code') {
             steps {
-                echo 'Compiling First.java...'
-                bat 'javac First.java'
+                echo 'Pulling code from Git repository...'
+                checkout scm
             }
         }
 
-        stage('Execute Java Program') {
+        stage('Build & Execute Script') {
             steps {
-                echo 'Running Java program...'
-                bat 'java First'
+                echo 'Running hello.java...'
+                bat 'java hello.java'
             }
         }
 
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
-                bat 'echo Java program executed successfully!'
+                bat 'echo "java script executed successfully!"'
             }
         }
     }
