@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent any
 
@@ -9,17 +10,24 @@ pipeline {
             }
         }
 
-        stage('Build & Execute Script') {
+        stage('Build Java Program') {
             steps {
-                echo 'Running first.py...'
-                bat 'python first.py'
+                echo 'Compiling First.java...'
+                bat 'javac First.java'
+            }
+        }
+
+        stage('Execute Java Program') {
+            steps {
+                echo 'Running Java program...'
+                bat 'java First'
             }
         }
 
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
-                bat 'echo "Python script executed successfully!"'
+                bat 'echo Java program executed successfully!'
             }
         }
     }
@@ -33,3 +41,4 @@ pipeline {
         }
     }
 }
+```
